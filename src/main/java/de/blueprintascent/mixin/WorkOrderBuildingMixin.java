@@ -4,6 +4,7 @@ import com.minecolonies.api.colony.buildings.IBuilding;
 import com.minecolonies.api.colony.workorders.WorkOrderType;
 import com.minecolonies.api.util.Utils;
 import com.minecolonies.core.colony.workorders.WorkOrderBuilding;
+import de.blueprintascent.BlueprintAscent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -30,6 +31,7 @@ public abstract class WorkOrderBuildingMixin
 
         final String path = building.getBlueprintPath();
         final int chosen = Utils.getBlueprintLevel(path);
+        BlueprintAscent.LOGGER.info("Bauauftrag: Pfad={} gewaehlte Stufe={}", path, chosen);
         if (chosen <= 1)
         {
             return;
@@ -47,5 +49,6 @@ public abstract class WorkOrderBuildingMixin
         final AbstractWorkOrderAccessor accessor = (AbstractWorkOrderAccessor) (Object) cir.getReturnValue();
         accessor.blueprintascent$setPath(newPath);
         accessor.blueprintascent$setTargetLevel(target);
+        BlueprintAscent.LOGGER.info("Bauauftrag auf Zielstufe {} gesetzt ({})", target, newPath);
     }
 }

@@ -6,7 +6,13 @@
   "mixins": [
     "AbstractBuildingMixin",
     "AbstractWorkOrderAccessor",
+    "AbstractWorkOrderMixin",
+    "SurvivalHandlerMixin",
     "WorkOrderBuildingMixin"
+  ],
+  "client": [
+    "client.AbstractBlockHutMixin",
+    "client.WindowBuildBuildingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

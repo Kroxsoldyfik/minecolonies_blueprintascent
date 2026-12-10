@@ -7,6 +7,7 @@ import com.minecolonies.api.util.MessageUtils;
 import com.minecolonies.api.util.Utils;
 import com.minecolonies.core.colony.buildings.AbstractBuilding;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingTownHall;
+import de.blueprintascent.BlueprintAscent;
 import net.minecraft.core.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -40,6 +41,7 @@ public abstract class AbstractBuildingMixin
             return;
         }
 
+        BlueprintAscent.LOGGER.info("Bauanforderung: Pfad={} gewaehlte Stufe={}", self.getBlueprintPath(), chosen);
         final IColony colony = self.getColony();
         final ITownHall townHall = colony.getServerBuildingManager().getTownHall();
         final int townHallLevel = townHall == null ? 0 : townHall.getBuildingLevel();
