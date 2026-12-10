@@ -1,0 +1,3 @@
+{
+  "blueprintascent.message.townhall_too_low": "Cannot build: the selected level %s is higher than the town hall level (%s)."
+}
